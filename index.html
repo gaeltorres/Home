@@ -60,8 +60,14 @@ async function save(t,row,id,del){
  if(demo){const a=t=='expenses'?exp:cats,i=a.findIndex(x=>x.id==id);
   if(del)a.splice(i,1);else if(id)Object.assign(a[i],row);else a.push({id:Date.now()+'',...row})}
  else{const q=sb.from(t),{error}=await(del?q.delete().eq('id',id):id?q.update(row).eq('id',id):q.insert(row));
-  if(error){alert('Error Supabase: '+error.message);return}
+  
+$('#dlg').close();load()
+
+}
+
+function login(){if(error){alert('Error Supabase: '+error.message);return}
  $('#dlg').close();load()
+}
 }
 function login(){
  $('#app').innerHTML=`<h1 style="margin:60px 0 24px">Casa</h1><form id="f"><input name="e" type="email" placeholder="Correu" required><input name="p" type="password" placeholder="Contrasenya" required><button class="pri">Entra</button></form>`;
