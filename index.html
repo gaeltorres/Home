@@ -70,7 +70,7 @@ function login(){if(error){alert('Error Supabase: '+error.message);return}
 }
 }
 function login(){
- $('#app').innerHTML=`<h1 style="margin:60px 0 24px">Casa</h1><form id="f"><input name="e" type="email" placeholder="Correu" required><input name="p" type="password" placeholder="Contrasenya" required><button class="pri">Entra</button></form>`;
+ $('#app').innerHTML=`<img src="./logo-home.png" alt="Home" style="display:block;width:180px;max-height:160px;object-fit:contain;margin:48px auto 32px"><h1 style="margin:60px 0 24px">Casa</h1><form id="f"><input name="e" type="email" placeholder="Correu" required><input name="p" type="password" placeholder="Contrasenya" required><button class="pri">Entra</button></form>`;
  $('#f').onsubmit=async ev=>{ev.preventDefault();const f=ev.target,{error}=await sb.auth.signInWithPassword({email:f.e.value,password:f.p.value});error?alert('Correu o contrasenya incorrectes'):load()}
 }
 const inP=p=>exp.filter(e=>e.spent_on.startsWith(p));
