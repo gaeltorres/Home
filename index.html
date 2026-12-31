@@ -60,7 +60,7 @@ async function save(t,row,id,del){
  if(demo){const a=t=='expenses'?exp:cats,i=a.findIndex(x=>x.id==id);
   if(del)a.splice(i,1);else if(id)Object.assign(a[i],row);else a.push({id:Date.now()+'',...row})}
  else{const q=sb.from(t),{error}=await(del?q.delete().eq('id',id):id?q.update(row).eq('id',id):q.insert(row));
-  if(error){alert('No s’ha pogut desar. Torna-ho a provar.');return}}
+  if(error){alert('Error Supabase: '+error.message);return}
  $('#dlg').close();load()
 }
 function login(){
